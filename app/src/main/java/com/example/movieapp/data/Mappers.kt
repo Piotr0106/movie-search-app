@@ -1,9 +1,7 @@
 package com.example.movieapp.data
 
-// aliasy — ułatwiają rozróżnienie modeli domenowych i danych
 typealias MoviesDomain = com.example.movieapp.domain.models.Movies
 typealias MovieItemDomain = com.example.movieapp.domain.models.MovieItem
-
 typealias MoviesData = com.example.movieapp.data.models.Movies
 typealias MovieItemData = com.example.movieapp.data.models.MovieItem
 

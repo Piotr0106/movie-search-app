@@ -11,7 +11,6 @@ object UserStore {
 
     // Domyślny użytkownik dla testów
     init {
-        // Dodaj domyślnego użytkownika przy starcie
         users.add(User("testuser", "test@app.pl", "123"))
     }
 
@@ -35,7 +34,7 @@ object UserStore {
 }
 
 object JwtTokenService {
-    // Sekretny klucz (do celów testowych)
+    // "Sekretny" klucz (do celów testowych)
     private const val SECRET = "super_tajny_klucz_do_jwt"
 
     fun generateToken(username: String): String {

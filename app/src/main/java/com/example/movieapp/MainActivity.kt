@@ -74,7 +74,6 @@ import com.example.movieapp.ui.theme.FavoritesScreen
 import com.example.movieapp.ui.theme.LogsScreen
 import com.example.movieapp.ui.theme.MovieDetailsScreen
 
-
 class MainActivity : ComponentActivity() {
     private val viewModel: MainViewModel by viewModel()
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -164,8 +163,7 @@ fun MovieGrid(
             MainViewModel.Status.Success -> {
                 if (moviesList.isEmpty()) {
 
-                    // 🚨 LOGIKA KOMUNIKATU POCZĄTKOWEGO 🚨
-                    if (viewModel.getCurrentQuery().isBlank()) { // Używamy nowej publicznej funkcji
+                    if (viewModel.getCurrentQuery().isBlank()) {
                         Text(
                             text = "Wpisz frazę w wyszukiwarkę, aby wyświetlić filmy/seriale",
                             textAlign = TextAlign.Center,
@@ -182,7 +180,6 @@ fun MovieGrid(
                     // Logika wyświetlania siatki
                     LazyVerticalGrid(
                         columns = GridCells.Fixed(4),
-                        // ...
                         content = {
                             items(items = moviesList, key = { it.imdbID }) { movie ->
                                 MovieCard(movie = movie, onClick = { onMovieClick(movie) })
@@ -194,42 +191,6 @@ fun MovieGrid(
         }
     }
 }
-
-
-
-
-/*@Composable
-fun MovieGrid(
-    viewModel: MainViewModel,
-    modifier: Modifier = Modifier,
-    onMovieClick: (MovieItem) -> Unit
-) {
-    val moviesList by viewModel.movies.observeAsState(initial = emptyList<MovieItem>())
-    Log.i("info", moviesList?.size.toString())
-    LazyVerticalGrid(
-        columns = GridCells.Fixed(4), // 🔹 4 kolumny w rzędzie
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(8.dp),
-        contentPadding = PaddingValues(4.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-
-        items(
-            items = moviesList,
-            key = { movie -> movie.imdbID }
-        ) { movie ->
-            MovieCard(
-                movie = movie,
-                onClick = { onMovieClick(movie) }
-            )
-        }
-
-    }
-}*/
-
-
 
 //NAWIGACJA PO APLIKACJI
 @OptIn(ExperimentalMaterial3Api::class)
@@ -247,43 +208,6 @@ fun AppNavigation(viewModel: MainViewModel) {
             navController = navController,
             startDestination = "grid" // Ekran startowy
         ) {
-            // TRASA 1: EKRAN SIATKI (LISTY FILMÓW)
-            /*composable(route = "grid") {
-                var searchText by remember { mutableStateOf("") }
-
-                Scaffold(
-                    topBar = {
-                        TopAppBar(
-                            title = { Text("Filmy (${viewModel.currentUser.value})") },
-                            actions = {
-                                IconButton(onClick = { navController.navigate("logs") }) {
-                                    Icon(Icons.Filled.List, contentDescription = "Logi")
-                                }
-                                IconButton(onClick = { navController.navigate("favorites") }) {
-                                    Icon(Icons.Filled.Favorite, contentDescription = "Ulubione")
-                                }
-                                // Przycisk do wylogowania
-                                IconButton(onClick = { viewModel.logout() }) {
-                                    Icon(Icons.Filled.ExitToApp, contentDescription = "Wyloguj")
-                                }
-                            }
-                        )
-                    }
-
-                ) { paddingValues ->
-                    Box(modifier = Modifier.padding(paddingValues)) {
-                        MovieGrid(
-                            viewModel = viewModel,
-                            modifier = Modifier.fillMaxSize(),
-                            onMovieClick = { movie ->
-                                navController.navigate("details/${movie.imdbID}")
-                            }
-                        )
-                    }
-                }
-            }*/
-            //-----------------------------------------------------
-
             // TRASA 1: EKRAN SIATKI (LISTY FILMÓW)
             composable(route = "grid") {
 
@@ -364,11 +288,6 @@ fun AppNavigation(viewModel: MainViewModel) {
                 }
             }
 
-
-
-
-
-
             // TRASA 2 EKRAN ULUBIONYCH
             composable(route = "favorites") {
                 FavoritesScreen(
@@ -414,7 +333,4 @@ fun AppNavigation(viewModel: MainViewModel) {
 
         }
     }
-
-
-
 }

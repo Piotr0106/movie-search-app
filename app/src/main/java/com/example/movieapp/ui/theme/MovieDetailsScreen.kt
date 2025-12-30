@@ -58,7 +58,6 @@ fun MovieDetailsScreen(
         isLoading = true
         movie = null
 
-        // 2. 🚨 POBRANIE SZCZEGÓŁÓW FILMU 🚨
         // Wywołujemy funkcję, która szuka w aktywnej liście LUB w Ulubionych (Room)
         movie = viewModel.getMovieByImdbId(imdbId)
 
@@ -75,30 +74,6 @@ fun MovieDetailsScreen(
         isLoading = false
     }
 
-
-
-    /*LaunchedEffect(key1 = imdbId, key2 = isLoggedIn) { // 👈 Obserwujemy oba klucze
-        if (isLoggedIn) {
-            // Jeśli zalogowany, wywołujemy asynchroniczną weryfikację
-            viewModel.checkIfFavorite(imdbId)
-        } else {
-            // Jeśli wylogowany, stan jest ustawiany na false
-            viewModel.resetIsFavoriteState()
-        }
-    }*/
-
-    /*LaunchedEffect(imdbId) {
-        isLoading = true
-        // Uruchamiamy nową, asynchroniczną funkcję
-        movie = viewModel.getMovieByImdbId(imdbId)
-        isLoading = false
-    }*/
-
-    //LaunchedEffect(imdbId) {
-    //    viewModel.checkIfFavorite(imdbId)
-    //}
-
-
     Scaffold(
         topBar = {
             // Prosty pasek górny z przyciskiem powrotu
@@ -112,8 +87,6 @@ fun MovieDetailsScreen(
             )
         }
     ) { paddingValues ->
-        // Sprawdzamy, czy film się znalazł
-        //if (movie != null) {
         if (isLoading) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()

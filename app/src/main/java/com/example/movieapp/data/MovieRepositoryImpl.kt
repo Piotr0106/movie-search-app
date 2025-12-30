@@ -15,7 +15,6 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
 class MovieRepositoryImpl (private val favoriteMovieDao: FavoriteMovieDao) : MovieRepository, KoinComponent {
-    //private val retrofitClient = RetrofitClient() //by inject()
     private val retrofitClient: RetrofitClient by  inject()
     private val api = retrofitClient.api
 
@@ -54,10 +53,8 @@ class MovieRepositoryImpl (private val favoriteMovieDao: FavoriteMovieDao) : Mov
     }
 
     override suspend fun getFavoriteMovieById(imdbId: String, username: String): MovieItem? {
-        // Zaimplementuj zapytanie do DAO, aby zwrócić pojedynczy obiekt.
-        // UWAGA: Trzeba dodać tę funkcję w FavoriteMovieDao!
         val entity = favoriteMovieDao.getFavoriteById(imdbId, username)
-        return entity?.toDomain() // Konwersja na model domenowy
+        return entity?.toDomain()
     }
 
     private fun <T> Throwable.toResultError(): Result<T> {

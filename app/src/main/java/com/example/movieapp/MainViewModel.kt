@@ -28,9 +28,7 @@ class MainViewModel : ViewModel(), KoinComponent {
     private val movieRepository: MovieRepository by inject()
     val movies = MutableLiveData<List<MovieItem>>(emptyList())
     val result = MutableLiveData<Movies>()
-
     enum class Status { Loading, Success, Error }
-
     val status = MutableLiveData(Status.Success)
     private var totalResults = 0
     private var currentQuery: String = ""
@@ -38,12 +36,11 @@ class MainViewModel : ViewModel(), KoinComponent {
     val allMovies = mutableListOf<MovieItem>()
     private val existingIds = mutableSetOf<String>()
 
-
     // Stan Logowania
     private val _isLoggedIn = MutableLiveData(false)
     val isLoggedIn: LiveData<Boolean> = _isLoggedIn
 
-    // Aktualnie zalogowany użytkownik (lub null)
+    // Aktualnie zalogowany użytkownik
     private val _currentUser = MutableLiveData<String?>(null)
     val currentUser: LiveData<String?> = _currentUser
 
@@ -112,37 +109,10 @@ class MainViewModel : ViewModel(), KoinComponent {
         _isLoggedIn.postValue(false)
     }
 
-    init {
-        //Log.d("TAG", "ViewModel init. Rozpoczynam pobieranie dla: $currentQuery")
-        //getMovies(currentQuery)
-    }
-
-    /*fun checkIfFavorite(imdbId: String) { // Usunąłem username z parametru, używamy currentUser
-        val currentUsername = currentUser.value
-
-        // Wychodzimy, jeśli nikt nie jest zalogowany
-        if (currentUsername == null) {
-            _isFavorite.postValue(false)
-            return
-        }
-
-        viewModelScope.launch {
-            val isFav = withContext(Dispatchers.IO) {
-                // Używamy username ze stanu LiveData
-                movieRepository.isMovieFavorite(imdbId, currentUsername)
-            }
-            _isFavorite.postValue(isFav)
-        }
-    }*/
-
-
     fun checkIfFavorite(imdbId: String) {
-        // KROK 1: 🚨 NATYCHMIASTOWY RESET 🚨 (To naprawia miganie)
         resetIsFavoriteState()
-
         val currentUsername = currentUser.value
 
-        // Wychodzimy, jeśli nikt nie jest zalogowany
         if (currentUsername == null) {
             return
         }
@@ -152,7 +122,6 @@ class MainViewModel : ViewModel(), KoinComponent {
                 movieRepository.isMovieFavorite(imdbId, currentUsername)
             }
 
-            // KROK 2: Aktualizacja stanu TYLKO, jeśli film faktycznie jest ulubiony
             if (isFav) {
                 _isFavorite.postValue(true)
             }
@@ -164,21 +133,15 @@ class MainViewModel : ViewModel(), KoinComponent {
             val currentUsername = currentUser.value
             val token = currentJwtToken // Pobieramy token ze stanu
 
-            /*if (currentUsername == null) {
-                Log.e("CRUD", "Odmowa dostępu: Brak zalogowanego użytkownika.")
-                return@launch
-            }*/
-
-            // 🚨 Krok 1: Weryfikacja Autoryzacji 🚨
+            //Weryfikacja Autoryzacji
             if (currentUsername == null || token == null || !JwtTokenService.verifyToken(token)) {
                 LogService.logAction(
                     "Guest",
                     "Odmowa CRUD",
                     "Brak autoryzacji lub token wygasł."
                 )
-                // Ustawienie _isFavorite na false, jeśli wyświetlany jest widok gościa
                 _isFavorite.postValue(false)
-                return@launch // Przerywamy operację!
+                return@launch // Przerywamy operację
             }
 
             val isCurrentlyFav = movieRepository.isMovieFavorite(movie.imdbID, currentUsername)
@@ -232,10 +195,7 @@ class MainViewModel : ViewModel(), KoinComponent {
     }
 
     private fun handleSuccess(data: Movies) {
-        Log.d("TAG", "handleSuccess: Otrzymano dane dla strony $currentPage.")
-        Log.d("TAG", " -> Response: ${data.response}, TotalResults: ${data.totalResults}, Znaleziono: ${data.search?.size ?: 0}")
-
-        // Sprawdź, czy odpowiedź API nie jest błędem (np. "Movie not found")
+        // Sprawdź, czy odpowiedź API nie jest błędem
         if (data.response.toBoolean() && !data.search.isNullOrEmpty()) {
 
             var addedCount = 0
@@ -247,7 +207,6 @@ class MainViewModel : ViewModel(), KoinComponent {
                     addedCount++
                 }
             }
-            //allMovies.addAll(data.search)
             totalResults = data.totalResults.toInt()
             Log.i("TAG", " -> Dodano ${data.search.size} filmów. Łącznie: ${allMovies.size}")
         } else if (currentPage == 1) {
@@ -282,16 +241,12 @@ class MainViewModel : ViewModel(), KoinComponent {
         status.postValue(Status.Error)
     }
 
-    //fun getMovieByImdbId(id: String): MovieItem? {
-    //    return allMovies.firstOrNull { it.imdbID == id }
-    //}
-
     suspend fun getMovieByImdbId(id: String): MovieItem? {
         // 1. Najpierw spróbuj znaleźć film w aktywnej liście (szybki dostęp)
         val activeMovie = allMovies.firstOrNull { it.imdbID == id }
         if (activeMovie != null) return activeMovie
 
-        // 2. Jeśli nie znaleziono w aktywnej liście (np. "Shrek" zniknął po wyszukaniu "Star Wars"),
+        // 2. Jeśli nie znaleziono w aktywnej liście,
         //    pobierz go z bazy Ulubionych.
 
         val currentUsername = currentUser.value

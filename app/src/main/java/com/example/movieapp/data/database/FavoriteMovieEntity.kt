@@ -1,7 +1,6 @@
 package com.example.movieapp.data.database
 
 import androidx.room.Entity
-import androidx.room.PrimaryKey
 import com.example.movieapp.domain.models.MovieItem
 
 @Entity(tableName = "favorite_movies", primaryKeys = ["imdbID", "username"])
@@ -14,7 +13,6 @@ data class FavoriteMovieEntity(
     val poster: String
 )
 
-// Funkcja rozszerzająca do konwersji (z obiektu domenowego na Entity)
 fun MovieItem.toEntity(username: String): FavoriteMovieEntity {
     return FavoriteMovieEntity(
         username = username,
@@ -26,7 +24,6 @@ fun MovieItem.toEntity(username: String): FavoriteMovieEntity {
     )
 }
 
-// 🚨 NOWA FUNKCJA ROZSZERZAJĄCA 🚨
 fun FavoriteMovieEntity.toDomain(): MovieItem {
     return MovieItem(
         title = this.title,
@@ -34,6 +31,5 @@ fun FavoriteMovieEntity.toDomain(): MovieItem {
         imdbID = this.imdbID,
         type = this.type,
         poster = this.poster
-        // Pamiętaj, że MovieItem nie ma pola 'username', więc go pomijamy.
     )
 }

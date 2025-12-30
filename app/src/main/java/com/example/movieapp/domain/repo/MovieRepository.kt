@@ -7,10 +7,9 @@ import kotlinx.coroutines.flow.Flow
 
 interface MovieRepository {
     suspend fun getMovies(query: String, page: Int = 1): Result<Movies>
-    suspend fun addFavorite(movie: MovieItem, username: String) // 👈 Zmiana
-    suspend fun removeFavorite(movie: MovieItem, username: String) // 👈 Zmiana
-    suspend fun isMovieFavorite(imdbId: String, username: String): Boolean // 👈 Zmiana
-    fun getFavoriteMovies(username: String): Flow<List<MovieItem>> // 👈 Zmiana
-    // NOWA METODA: Pobiera pojedynczy ulubiony film po ID
+    suspend fun addFavorite(movie: MovieItem, username: String)
+    suspend fun removeFavorite(movie: MovieItem, username: String)
+    suspend fun isMovieFavorite(imdbId: String, username: String): Boolean
+    fun getFavoriteMovies(username: String): Flow<List<MovieItem>>
     suspend fun getFavoriteMovieById(imdbId: String, username: String): MovieItem?
 }

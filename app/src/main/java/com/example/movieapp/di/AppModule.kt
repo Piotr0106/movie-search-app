@@ -16,7 +16,7 @@ val appModule = module {
         Room.databaseBuilder(
             androidContext(),
             AppDatabase::class.java,
-            "movie-database" // Nazwa pliku bazy danych
+            "movie-database"
         ).build()
     }
     single<FavoriteMovieDao> {
