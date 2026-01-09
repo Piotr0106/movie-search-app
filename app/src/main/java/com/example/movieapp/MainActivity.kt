@@ -69,10 +69,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.example.movieapp.ui.screens.MovieDetailsScreen
 import com.example.movieapp.ui.theme.AuthScreen
 import com.example.movieapp.ui.theme.FavoritesScreen
 import com.example.movieapp.ui.theme.LogsScreen
-import com.example.movieapp.ui.theme.MovieDetailsScreen
 
 class MainActivity : ComponentActivity() {
     private val viewModel: MainViewModel by viewModel()
@@ -242,7 +242,7 @@ fun AppNavigation(viewModel: MainViewModel) {
                             .fillMaxSize()
                             .padding(paddingValues) // Padding z TopBar
                     ) {
-                        // 🚨 BLOK WYSZUKIWARKI 🚨
+                        //BLOK WYSZUKIWARKI
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -256,7 +256,6 @@ fun AppNavigation(viewModel: MainViewModel) {
                                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                                 keyboardActions = KeyboardActions(
                                     onSearch = {
-                                        // Uruchomienie wyszukiwania po naciśnięciu ENTER
                                         viewModel.searchMovies(searchText)
                                     }
                                 ),
@@ -265,20 +264,17 @@ fun AppNavigation(viewModel: MainViewModel) {
                             Spacer(modifier = Modifier.width(8.dp))
                             Button(
                                 onClick = {
-                                    // Uruchomienie wyszukiwania po kliknięciu przycisku
                                     viewModel.searchMovies(searchText)
                                 },
-                                // Upewniamy się, że przycisk ma tę samą wysokość co pole tekstowe
                                 modifier = Modifier.height(56.dp)
                             ) {
                                 Text("Szukaj")
                             }
                         }
 
-                        // 🚨 SIATKA FILMÓW 🚨
+                        //SIATKA FILMÓW
                         MovieGrid(
                             viewModel = viewModel,
-                            // fillMaxSize() w Column sprawi, że zajmie resztę dostępnej przestrzeni
                             modifier = Modifier.fillMaxSize(),
                             onMovieClick = { movie ->
                                 navController.navigate("details/${movie.imdbID}")
@@ -323,7 +319,7 @@ fun AppNavigation(viewModel: MainViewModel) {
                 }
             }
 
-            // TRASA 4: EKRAN LOGÓW (NOWA)
+            // TRASA 4: EKRAN LOGÓW
             composable(route = "logs") {
                 LogsScreen(
                     viewModel = viewModel,

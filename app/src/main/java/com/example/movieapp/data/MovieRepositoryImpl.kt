@@ -42,7 +42,8 @@ class MovieRepositoryImpl (private val favoriteMovieDao: FavoriteMovieDao) : Mov
                     year = entity.year,
                     imdbID = entity.imdbID,
                     type = entity.type,
-                    poster = entity.poster
+                    poster = entity.poster,
+                    userRating = entity.userRating
                 )
             }
         }
@@ -55,6 +56,14 @@ class MovieRepositoryImpl (private val favoriteMovieDao: FavoriteMovieDao) : Mov
     override suspend fun getFavoriteMovieById(imdbId: String, username: String): MovieItem? {
         val entity = favoriteMovieDao.getFavoriteById(imdbId, username)
         return entity?.toDomain()
+    }
+
+    override suspend fun updateMovieRating(
+        imdbId: String,
+        username: String,
+        rating: Int
+    ) {
+        favoriteMovieDao.updateOnlyRating(imdbId, username, rating)
     }
 
     private fun <T> Throwable.toResultError(): Result<T> {

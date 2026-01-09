@@ -44,7 +44,7 @@ class MainViewModel : ViewModel(), KoinComponent {
     private val _currentUser = MutableLiveData<String?>(null)
     val currentUser: LiveData<String?> = _currentUser
 
-    private var currentJwtToken: String? = null // Token do autoryzowanych wywołań
+    private var currentJwtToken: String? = null
 
     fun getCurrentQuery(): String = currentQuery
 
@@ -222,8 +222,6 @@ class MainViewModel : ViewModel(), KoinComponent {
         val reachedTargetSize = allMovies.size >= 20
         val hasMoreApiResults = allMovies.size < totalResults && data.response.toBoolean()
 
-        Log.d("TAG", " -> Warunki pętli: hasMoreApiResults($hasMoreApiResults), !reachedTargetSize(${!reachedTargetSize})")
-
         // Sprawdź warunki, aby kontynuować
         if (hasMoreApiResults && !reachedTargetSize) {
             currentPage++
@@ -257,6 +255,21 @@ class MainViewModel : ViewModel(), KoinComponent {
         }
 
         return null // Film nie istnieje nigdzie (ani w cache, ani w ulubionych)
+    }
+
+    fun updateRating(imdbId: String, newRating: Int, movie: MovieItem) {
+        val username = currentUser.value ?: return // Pobieramy zalogowanego usera
+
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                // Wywołujemy repozytorium
+                movieRepository.updateMovieRating(imdbId, username, newRating)
+                LogService.logAction(username, "Ocena filmu ${movie.title} zmieniona na $newRating!")
+
+                // Opcjonalnie logujemy akcję w Twoim LogService
+                Log.i("CRUD", "Zaktualizowano ocenę na $newRating dla filmu $imdbId")
+            }
+        }
     }
 
 }

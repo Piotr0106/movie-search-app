@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -27,4 +28,7 @@ interface FavoriteMovieDao {
 
     @Query("SELECT * FROM favorite_movies WHERE imdbID = :imdbId AND username = :username LIMIT 1")
     suspend fun getFavoriteById(imdbId: String, username: String): FavoriteMovieEntity?
+
+    @Query("UPDATE favorite_movies SET userRating = :rating WHERE imdbID = :imdbId AND username = :username")
+    suspend fun updateOnlyRating(imdbId: String, username: String, rating: Int)
 }

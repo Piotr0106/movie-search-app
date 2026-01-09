@@ -13,5 +13,6 @@ data class MovieItem(
     @SerializedName("Year")val year: String,
     val imdbID: String,
     @SerializedName("Type")val type: String,
-    @SerializedName("Poster")val poster: String
+    @SerializedName("Poster")val poster: String,
+    val userRating: Int = 0
 )

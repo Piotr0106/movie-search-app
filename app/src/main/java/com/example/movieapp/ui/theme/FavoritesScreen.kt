@@ -1,6 +1,5 @@
 package com.example.movieapp.ui.theme
 
-// ... odpowiednie importy (Scaffold, TopAppBar, Text, itp.)
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,7 +29,7 @@ import com.example.movieapp.MovieGrid // Użyj istniejącego komponentu
 fun FavoritesScreen(
     viewModel: MainViewModel,
     onMovieClick: (com.example.movieapp.domain.models.MovieItem) -> Unit,
-    onNavigateHome: () -> Unit // Dodaj funkcję do nawigacji na ekran główny
+    onNavigateHome: () -> Unit
 ) {
     Scaffold(
         topBar = {
@@ -44,20 +43,6 @@ fun FavoritesScreen(
             )
         }
     ) { paddingValues ->
-        // Uwaga: Pamiętaj, że MovieGrid w Twoim kodzie używa `viewModel.movies`,
-        // ale teraz musimy użyć `viewModel.favoriteMovies`.
-
-        // Możesz zmodyfikować `MovieGrid`, aby przyjmował listę zamiast ViewModelu,
-        // lub stworzyć nową wersję specjalnie dla ulubionych.
-
-        // Najprostsza wersja (zakładając, że `MovieGrid` jest elastyczny):
-        // Wymaga modyfikacji MovieGrid, aby używał *innej* LiveData (favoriteMovies)
-        // Poniższy kod jest uproszczeniem - musisz dostosować MovieGrid.
-
-        // Modyfikacja MovieGrid (tymczasowo dla ulubionych)
-        // Wymaga refaktoryzacji MovieGrid lub stworzenia FavoritesGrid
-        // Możesz tymczasowo pobrać listę ulubionych tutaj i przekazać:
-
         // POBRANIE LISTY ULUBIONYCH
         val favoritesList by viewModel.favoriteMovies.observeAsState(initial = emptyList())
 

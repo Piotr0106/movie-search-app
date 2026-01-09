@@ -34,9 +34,6 @@ object UserStore {
 }
 
 object JwtTokenService {
-    // "Sekretny" klucz (do celów testowych)
-    private const val SECRET = "super_tajny_klucz_do_jwt"
-
     fun generateToken(username: String): String {
         return "JWT_TOKEN:$username:${System.currentTimeMillis()}"
     }

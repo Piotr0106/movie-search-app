@@ -10,7 +10,8 @@ data class FavoriteMovieEntity(
     val title: String,
     val year: String,
     val type: String,
-    val poster: String
+    val poster: String,
+    val userRating: Int = 0
 )
 
 fun MovieItem.toEntity(username: String): FavoriteMovieEntity {
@@ -20,7 +21,8 @@ fun MovieItem.toEntity(username: String): FavoriteMovieEntity {
         title = this.title,
         year = this.year,
         type = this.type,
-        poster = this.poster
+        poster = this.poster,
+        userRating = this.userRating
     )
 }
 
@@ -30,6 +32,7 @@ fun FavoriteMovieEntity.toDomain(): MovieItem {
         year = this.year,
         imdbID = this.imdbID,
         type = this.type,
-        poster = this.poster
+        poster = this.poster,
+        userRating = this.userRating
     )
 }
